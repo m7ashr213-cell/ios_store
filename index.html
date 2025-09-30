@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Store - Premium Apps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0A84FF;
+            --secondary-color: #5E5CE6;
+            --background-color: #1C1C1E;
+            --card-color: #2C2C2E;
+            --text-color: #F2F2F7;
+            --accent-color: #30D158;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        .light-mode {
+            --primary-color: #007AFF;
+            --secondary-color: #5856D6;
+            --background-color: #F2F2F7;
+            --card-color: #FFFFFF;
+            --text-color: #1D1D1F;
+            --accent-color: #34C759;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-color);
+            box-shadow: var(--shadow);
+            border-radius: 16px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--card-color);
+            color: var(--text-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp { color: #25D366; }
+        .instagram { color: #E4405F; }
+        .telegram { color: #0088CC; }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Apps Section */
+        .apps-container {
+            background-color: var(--card-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .apps-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .apps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .app-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--background-color);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .app-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .whatsapp-icon { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .instagram-icon { background: linear-gradient(135deg, #E4405F, #C13584); }
+        .telegram-icon { background: linear-gradient(135deg, #0088CC, #005888); }
+        .tiktok-icon { background: linear-gradient(135deg, #000000, #69C9D0); }
+        .inshot-icon { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .picsart-icon { background: linear-gradient(135deg, #6A11CB, #2575FC); }
+        .youtube-icon { background: linear-gradient(135deg, #FF0000, #CC0000); }
+
+        .app-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .app-details p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .get-now-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .get-now-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 30px;
+            text-align: center;
+            background-color: var(--card-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-section p {
+            margin-bottom: 15px;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .developer {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px 0;
+            text-align: center;
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* Welcome Modal */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .welcome-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--card-color);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .welcome-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .contact-telegram {
+            background-color: #0088CC;
+            color: white;
+        }
+
+        .contact-instagram {
+            background-color: #E4405F;
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .app-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .app-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Modal -->
+    <div class="welcome-modal active" id="welcomeModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div class="modal-header">
+                <h2>Welcome to iOS Store! 👋</h2>
+                <p>Your destination for premium iOS applications</p>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for visiting our store. We offer a curated selection of premium iOS apps with enhanced features.</p>
+                <p>Feel free to contact our developer if you have any questions or need assistance.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://wa.me/201019569018" class="contact-btn contact-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://t.me/h_moh_za" class="contact-btn contact-telegram" target="_blank">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="https://instagram.com/mhamedashrf.0" class="contact-btn contact-instagram" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="logo-text">iOS Store</div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://wa.me/201019569018" class="social-icon whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/mhamedashrf.0" class="social-icon instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://t.me/h_moh_za" class="social-icon telegram" target="_blank">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+                
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Welcome to iOS Store</h1>
+            <p>Discover premium and modified applications for iOS. All apps are free and regularly updated.</p>
+        </section>
+
+        <section class="apps-container">
+            <h2 class="apps-title">Available Applications</h2>
+            <div class="apps-list">
+                <!-- App 1 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>iOS WhatsApp</h3>
+                            <p>Enhanced messaging with additional features</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 2 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>iOS Instagram</h3>
+                            <p>Share moments with enhanced features</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 3 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon telegram-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>iOS Telegram</h3>
+                            <p>Fast and secure messaging with advanced features</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 4 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon tiktok-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>iOS TikTok</h3>
+                            <p>Create and discover short videos with enhanced editing</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 5 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon inshot-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>InShot Pro</h3>
+                            <p>Professional video editing with no watermark</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 6 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon picsart-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>Picsart Pro</h3>
+                            <p>Comprehensive photo editing with all features unlocked</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+
+                <!-- App 7 -->
+                <div class="app-item">
+                    <div class="app-info">
+                        <div class="app-icon youtube-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="app-details">
+                            <h3>YouTube Premium</h3>
+                            <p>Ad-free videos, background play, and downloads</p>
+                        </div>
+                    </div>
+                    <a href="#" class="get-now-btn">Get Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>About iOS Store</h2>
+            <p>
+                iOS Store is your premier destination for getting the best modified and premium applications for iOS. 
+                We offer a variety of free apps with additional features not available in standard versions. 
+            </p>
+            <p>
+                We continuously work on updating applications to ensure compatibility with the latest iOS versions and provide the best user experience.
+            </p>
+            <p class="developer">Developer: Mohamed Ashraf</p>
+        </section>
+
+        <footer>
+            <p>© 2023 iOS Store. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // Welcome Modal
+        const welcomeModal = document.getElementById('welcomeModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', () => {
+            welcomeModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside content
+        welcomeModal.addEventListener('click', (e) => {
+            if (e.target === welcomeModal) {
+                welcomeModal.classList.remove('active');
+            }
+        });
+
+        // Add actual links for the apps (replace # with your actual links)
+        document.querySelectorAll('.get-now-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Here you would add the actual download links
+                alert('You will be redirected to the download page soon!');
+            });
+        });
+    </script>
+</body>
+</html>
